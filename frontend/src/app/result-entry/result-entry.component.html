@@ -1,0 +1,64 @@
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+  
+  <div>
+    <div class="card">
+      <h2>Pending Orders</h2>
+      <div *ngIf="pendingOrders.length === 0" style="color: var(--text-muted);">
+        No pending orders to process.
+      </div>
+      <div *ngFor="let order of pendingOrders" 
+           style="padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius); margin-bottom: 0.5rem; cursor: pointer; transition: background-color 0.2s;"
+           [ngStyle]="{'background-color': selectedOrder?.id === order.id ? '#eef2ff' : 'white', 'border-color': selectedOrder?.id === order.id ? 'var(--primary-color)' : 'var(--border-color)'}"
+           (click)="selectOrder(order)">
+        <div style="font-weight: 600; color: var(--primary-color);">{{ order.orderNumber }}</div>
+        <div>{{ order.patientName }} - {{ order.selectedTest.name }}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Completed Results Today</h2>
+      <div *ngIf="completedOrders.length === 0" style="color: var(--text-muted);">
+        No completed results today.
+      </div>
+      <div *ngFor="let order of completedOrders" style="padding: 1rem; border-bottom: 1px solid var(--border-color);">
+        <div style="font-weight: 600;">{{ order.orderNumber }} - {{ order.patientName }}</div>
+        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">Test: {{ order.selectedTest.name }}</div>
+        <div style="background: #f9fafb; padding: 0.5rem; border-radius: 4px;">
+          <strong>Result:</strong> {{ order.resultValue }}<br>
+          <small><strong>Notes:</strong> {{ order.technicianNotes }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card" *ngIf="selectedOrder">
+      <h2>Enter Result for {{ selectedOrder.orderNumber }}</h2>
+      <div style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+        <p><strong>Patient:</strong> {{ selectedOrder.patientName }} ({{ selectedOrder.patientPhone }})</p>
+        <p><strong>Test:</strong> {{ selectedOrder.selectedTest.name }}</p>
+        <p><strong>Normal Range:</strong> {{ selectedOrder.selectedTest.normalRange }}</p>
+      </div>
+
+      <form (ngSubmit)="saveResult()">
+        <div class="form-group">
+          <label>Result Value</label>
+          <input type="text" class="form-control" [(ngModel)]="resultData.resultValue" name="resultValue" required>
+        </div>
+        <div class="form-group">
+          <label>Technician Notes</label>
+          <textarea class="form-control" rows="3" [(ngModel)]="resultData.technicianNotes" name="technicianNotes"></textarea>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+          <button type="submit" class="btn btn-success">Mark as Completed</button>
+          <button type="button" class="btn" style="background-color: var(--border-color);" (click)="selectedOrder = null">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card" *ngIf="!selectedOrder" style="display: flex; align-items: center; justify-content: center; min-height: 200px; color: var(--text-muted); text-align: center;">
+      Select a pending order from the list to enter results.
+    </div>
+  </div>
+
+</div>

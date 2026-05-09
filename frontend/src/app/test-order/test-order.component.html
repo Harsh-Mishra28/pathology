@@ -1,0 +1,58 @@
+<div class="card">
+  <h2>Create Lab Request</h2>
+  <form (ngSubmit)="createOrder()">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+      <div class="form-group">
+        <label>Patient Name</label>
+        <input type="text" class="form-control" [(ngModel)]="newOrder.patientName" name="patientName" required>
+      </div>
+      <div class="form-group">
+        <label>Patient Phone</label>
+        <input type="text" class="form-control" [(ngModel)]="newOrder.patientPhone" name="patientPhone" required>
+      </div>
+      <div class="form-group">
+        <label>Select Test</label>
+        <select class="form-control" [(ngModel)]="newOrder.testId" name="testId" required>
+          <option [ngValue]="null" disabled>-- Select a Test --</option>
+          <option *ngFor="let test of tests" [value]="test.id">
+            {{ test.name }} ({{ test.code }}) - ${{ test.price }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Create Order</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Today's Orders</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Order #</th>
+          <th>Patient</th>
+          <th>Phone</th>
+          <th>Test Name</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td><strong>{{ order.orderNumber }}</strong></td>
+          <td>{{ order.patientName }}</td>
+          <td>{{ order.patientPhone }}</td>
+          <td>{{ order.selectedTest.name }}</td>
+          <td>
+            <span class="badge" [ngClass]="order.status === 'PENDING' ? 'badge-pending' : 'badge-completed'">
+              {{ order.status }}
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="orders.length === 0">
+          <td colspan="5" style="text-align: center; color: #6b7280;">No orders for today.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+package com.example.pathology.repository;
+
+import com.example.pathology.entity.PathologyTest;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface PathologyTestRepository extends JpaRepository<PathologyTest, Long> {
+    List<PathologyTest> findByNameContainingIgnoreCase(String name);
+}

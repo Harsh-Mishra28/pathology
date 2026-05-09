@@ -1,0 +1,64 @@
+<div class="card">
+  <h2>Add New Test</h2>
+  <form (ngSubmit)="addTest()">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+      <div class="form-group">
+        <label>Test Name</label>
+        <input type="text" class="form-control" [(ngModel)]="newTest.name" name="name" required>
+      </div>
+      <div class="form-group">
+        <label>Test Code</label>
+        <input type="text" class="form-control" [(ngModel)]="newTest.code" name="code" required>
+      </div>
+      <div class="form-group">
+        <label>Sample Type</label>
+        <input type="text" class="form-control" [(ngModel)]="newTest.sampleType" name="sampleType" required>
+      </div>
+      <div class="form-group">
+        <label>Normal Range</label>
+        <input type="text" class="form-control" [(ngModel)]="newTest.normalRange" name="normalRange">
+      </div>
+      <div class="form-group">
+        <label>Price ($)</label>
+        <input type="number" class="form-control" [(ngModel)]="newTest.price" name="price" required>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Save Test</button>
+  </form>
+</div>
+
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h2>Test List</h2>
+    <div style="display: flex; gap: 0.5rem;">
+      <input type="text" class="form-control" placeholder="Search by name..." [(ngModel)]="searchQuery" (keyup.enter)="search()" style="width: 250px;">
+      <button class="btn btn-primary" (click)="search()">Search</button>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Name</th>
+          <th>Sample Type</th>
+          <th>Normal Range</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let test of tests">
+          <td>{{ test.code }}</td>
+          <td><strong>{{ test.name }}</strong></td>
+          <td>{{ test.sampleType }}</td>
+          <td>{{ test.normalRange }}</td>
+          <td>${{ test.price }}</td>
+        </tr>
+        <tr *ngIf="tests.length === 0">
+          <td colspan="5" style="text-align: center; color: #6b7280;">No tests found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
